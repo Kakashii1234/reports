@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بلاغات قسم سيدي جابر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#0f766e;--soft:color-mix(in srgb,var(--accent) 9%,#fff);--bg:#f4f6f8;--card:#fff;--text:#14202b;--muted:#5b6b79;--line:#dfe5ea;--danger:#c62828;--r:14px;--font:"Cairo","Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{top:env(safe-area-inset-top,0px)!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* header */
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.bar{max-width:980px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+.ttl{flex:1;min-width:150px}.ttl b{display:block;font-size:1.05rem;font-weight:800}.ttl small{color:var(--muted)}
+.tabs{display:flex;background:var(--bg);border-radius:11px;padding:3px;gap:2px}
+.tab{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px #0001}
+
+main{max-width:980px;margin:auto;padding:16px}
+.btn{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.88rem;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}.btn.p:hover{filter:brightness(.92);color:#fff}
+.btn.d{color:var(--danger)}.btn.d:hover{border-color:var(--danger);color:var(--danger)}
+.btn.s{padding:3px 9px;font-size:.78rem}
+
+/* report type pills */
+.types{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.pill{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill.add{border-style:dashed;color:var(--accent)}
+
+/* entries */
+.entries{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.entries .sp{flex:1}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:.84rem;font-weight:600;cursor:pointer}
+.chip.on{background:var(--text);border-color:var(--text);color:#fff}
+.chip i{font-style:normal;opacity:.7}
+
+/* form */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.card h3{margin:0 0 14px;font-size:1rem;color:var(--accent);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 16px}
+.full{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>label,.lbl{font-size:.86rem;font-weight:700}
+.req{color:var(--danger);margin-inline-start:3px}
+.in{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;transition:.15s}
+.in:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+textarea.in{min-height:84px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.opt:hover{border-color:var(--accent)}
+.opt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:30px}
+
+/* builder */
+.sec{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px;margin-bottom:14px}
+.sec-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sec-top .in{flex:1;min-width:180px;font-weight:700;color:var(--accent)}
+.q{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;margin-bottom:8px}
+.q-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:700px){.q-row{grid-template-columns:1fr 1fr}}
+.q-row .in{padding:6px 9px;font-size:.86rem}
+.q-foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.q-foot label{font-size:.8rem;display:flex;gap:5px;align-items:center;cursor:pointer;margin-inline-end:8px}
+.mini{font-size:.74rem;font-weight:700;color:var(--muted);display:block;margin-bottom:2px}
+details.cfg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;margin-bottom:14px}
+details.cfg summary{cursor:pointer;font-weight:800;padding:10px 0}
+.cfg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:14px}
+@media(max-width:640px){.cfg-grid{grid-template-columns:1fr}}
+.type-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.type-bar h2{margin:0;font-size:1.1rem;flex:1;color:var(--accent)}
+
+/* modal / toast */
+.modal{position:fixed;inset:0;background:#0f172a73;display:none;place-items:center;padding:16px;z-index:50}
+.modal.open{display:grid}
+.box{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px}
+.box h3{margin:0}.box .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,12px);background:#14202b;color:#fff;padding:9px 18px;border-radius:10px;font-weight:600;font-size:.88rem;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* sheet (preview / print) */
+.pv-bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.sheet{background:#fff;border:1.5px solid #14202b;max-width:800px;margin:0 auto 20px;padding:26px 30px;font-size:14px}
+.sheet.land{max-width:1060px}.sheet.sm{font-size:12.5px}.sheet.lg{font-size:15.5px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px solid #14202b;padding-bottom:10px;margin-bottom:12px}
+.sh-org{font-weight:700;line-height:1.7;font-size:.9em}
+.sh-mid{text-align:left;display:flex;gap:12px;align-items:center}
+.sh-mid img{height:50px}
+.sh-type{display:inline-block;border:1.5px solid #14202b;padding:2px 12px;font-weight:800}
+.sh-pre{background:#f6f8fa;border-right:4px solid #14202b;padding:8px 12px;margin-bottom:12px;line-height:1.8}
+.sh-sec{background:#14202b;color:#fff;padding:4px 10px;font-weight:700;margin:12px 0 5px;font-size:.92em}
+.sh table{width:100%;border-collapse:collapse}
+.sh th,.sh td{border:1px solid #475569;padding:6px 10px;text-align:right;vertical-align:top;line-height:1.7}
+.sh th{width:30%;background:#f1f5f9}.sh td{white-space:pre-wrap}
+.sh-ft{display:flex;justify-content:space-between;margin-top:14px;padding-top:7px;border-top:1px solid #cbd5e1;font-size:.8em;color:#475569}
+
+@media print{
+  body{background:#fff}
+  header,.types,.no-print,#view-fill,#view-build,.pv-bar{display:none!important}
+  main{padding:0;max-width:none}
+  #view-prev{display:block!important}
+  .sheet{border:0;margin:0;padding:8px 12px;max-width:none;page-break-after:always}
+  .sheet:last-child{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="no-print"><div class="bar">
+  <div class="logo" id="logo">ش</div>
+  <div class="ttl"><b id="h-title"></b><small id="h-sub"></small></div>
+  <nav class="tabs">
+    <button class="tab on" data-tab="fill">تعبئة</button>
+    <button class="tab" data-tab="prev">معاينة</button>
+    <button class="tab" data-tab="build">تخصيص</button>
+  </nav>
+  <button class="btn p" id="b-pdf">تحميل PDF</button>
+</div></header>
+
+<main>
+  <div class="types no-print" id="types"></div>
+
+  <section id="view-fill">
+    <div class="entries no-print">
+      <div id="entries" class="entries" style="margin:0"></div>
+      <span class="sp"></span>
+      <button class="btn s" id="b-now">الوقت الحالي</button>
+      <button class="btn s d" id="b-clear">تفريغ</button>
+      <button class="btn s p" id="b-new">+ بلاغ جديد</button>
+    </div>
+    <div id="form"></div>
+  </section>
+
+  <section id="view-prev" class="hidden">
+    <div class="pv-bar no-print">
+      <select class="in" id="scope" style="width:auto"><option value="cur">البلاغ الحالي</option><option value="all">كل البلاغات</option></select>
+      <button class="btn p" id="b-pdf2">تحميل PDF</button><button class="btn" id="b-print2">طباعة</button>
+    </div>
+    <div id="pv"></div>
+  </section>
+
+  <section id="view-build" class="hidden">
+    <details class="cfg"><summary>إعدادات الصفحة والـ PDF</summary>
+      <div class="cfg-grid" id="cfg"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px">
+        <button class="btn" id="b-json">حفظ / استيراد JSON</button>
+        <button class="btn p" id="b-export">تنزيل نسخة للنشر (.html)</button>
+                <button class="btn d" id="b-reset">استعادة الافتراضي</button>
+      </div>
+    </details>
+    <div class="type-bar">
+      <h2 id="bt-title"></h2>
+      <button class="btn s" id="bt-rename">تعديل الاسم</button>
+      <button class="btn s" id="bt-up">↑</button><button class="btn s" id="bt-dn">↓</button>
+      <button class="btn s" id="bt-dup">نسخ</button>
+      <button class="btn s d" id="bt-del">حذف النوع</button>
+      <button class="btn s p" id="bt-sec">+ قسم</button>
+    </div>
+    <div id="secs"></div>
+  </section>
+</main>
+
+<div class="modal" id="m-type"><div class="box">
+  <h3 id="mt-h"></h3>
+  <input class="in" id="mt-name" placeholder="اسم نوع البلاغ">
+  <select class="in" id="mt-copy"></select>
+  <div class="act"><button class="btn" id="mt-x">إلغاء</button><button class="btn p" id="mt-ok">حفظ</button></div>
+</div></div>
+<div class="modal" id="m-json"><div class="box" style="max-width:560px">
+  <h3>تصدير / استيراد الإعدادات</h3>
+  <textarea class="in" id="j-ta" style="min-height:200px;direction:ltr;font-family:monospace;font-size:.78rem"></textarea>
+  <div class="act"><button class="btn" id="j-copy">نسخ</button><button class="btn" id="j-dl">تحميل</button><button class="btn" id="j-x">إغلاق</button><button class="btn p" id="j-ok">تطبيق</button></div>
+</div></div>
+<div class="modal" id="m-conf"><div class="box">
+  <h3 id="c-h"></h3><p id="c-p" style="margin:0;color:var(--muted)"></p>
+  <div class="act"><button class="btn" id="c-x">إلغاء</button><button class="btn d" id="c-ok">تأكيد</button></div>
+</div></div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+(function(){
+const KEY='sidi_gaber_reports_v4';
+const $=id=>document.getElementById(id);
+const uid=p=>p+'_'+Math.random().toString(36).slice(2,8);
+const F=(label,type,o)=>Object.assign({id:uid('fld'),label,type:type||'text',answerMode:'input',width:'half',required:false,placeholder:'',options:[],allowOther:false,defaultValue:''},o||{});
+const SRC=['عمليات النجدة','بلاغ شخصي بالقسم','إدارة المرور','غرفة العمليات'];
+
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);let val;
+  for(const k in (attrs||{})){const v=attrs[k];
+    if(k==='class')e.className=v;
+    else if(k==='value')val=v;
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(v===true)e.setAttribute(k,'');
+    else if(v!==false&&v!=null)e.setAttribute(k,v);}
+  kids.flat().forEach(x=>{if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x))});
+  if(val!==undefined)e.value=val;
+  return e;
+}
+
+function defaults(){
+/*__BAKED_STATE_START__*/return {
+  config:{title:'بلاغات قسم سيدي جابر',subtitle:'نظام لإنشاء وتعبئة البلاغات حسب النوع',dept:'قسم شرطة سيدي جابر',
+    preamble:'مذكرة عرض وبيان بلاغ وارد إلى قسم شرطة سيدي جابر على النحو التالي:',
+    footer:'قسم شرطة سيدي جابر — مذكرة بلاغ شرطة',pdfOrient:'portrait',fontSize:'md',accent:'#0f766e',showEmpty:true,logoDataUrl:''},
+  reportTypes:[
+   {id:'rt_collision',name:'مصادمة وتلفيات',sections:[
+    {id:uid('sec'),title:'أولًا: البيانات الأساسية',fields:[
+      F('التاريخ والوقت','datetime'),
+      F('متلقي البلاغ','text',{answerMode:'chips',required:true,options:['القول المكبر'],placeholder:'اسم أو صفة متلقي البلاغ'}),
+      F('جهة البلاغ','select',{answerMode:'chips',required:true,options:SRC,allowOther:true}),
+      F('التاريخ ومكان البلاغ','text',{required:true,placeholder:'تاريخ ومكان البلاغ'})]},
+    {id:uid('sec'),title:'ثانيًا: بيانات الأطراف',fields:[
+      F('الطرف الأول','text',{required:true}),
+      F('صفة الطرف الأول','radio',{answerMode:'chips',required:true,options:['شاكي','مشكو في حقه','شاهد','مبلغ'],allowOther:true}),
+      F('الطرف الثاني','text'),
+      F('صفة الطرف الثاني','radio',{answerMode:'chips',options:['مشكو في حقه','شاكي','شاهد','مجهول'],allowOther:true})]},
+    {id:uid('sec'),title:'ثالثًا: التلفيات وظروف الحادث والإجراءات',fields:[
+      F('نوع التلفيات','checkbox',{answerMode:'chips',options:['مال عام','مال خاص','مركبات','لا توجد تلفيات'],allowOther:true}),
+      F('حالة الطريق','select',{answerMode:'dropdown',options:['ممهد وجاف','مبتل / أمطار','تحت الصيانة','إضاءة ضعيفة'],allowOther:true}),
+      F('وصف التلفيات','textarea',{width:'full',placeholder:'اكتب وصفًا تفصيليًا للتلفيات...'}),
+      F('حالة الرؤية','radio',{answerMode:'chips',options:['واضحة','متوسطة','ضعيفة / ضباب']}),
+      F('إمكانية تفادي الحادث','radio',{answerMode:'chips',options:['ممكن','غير ممكن','تحت الفحص']}),
+      F('الإجراءات المتبعة','textarea',{width:'full',placeholder:'الإجراءات المتبعة والمحاضر المحررة...'})]}]},
+   {id:'rt_inspection',name:'فحص ومعاينة',sections:[
+    {id:uid('sec'),title:'أولًا: البيانات الأساسية للمعاينة',fields:[
+      F('التاريخ والوقت','datetime'),
+      F('القائم بالفحص / متلقي البلاغ','text',{required:true}),
+      F('جهة البلاغ','select',{answerMode:'chips',required:true,options:SRC,allowOther:true}),
+      F('التاريخ ومكان المعاينة','text',{required:true})]},
+    {id:uid('sec'),title:'ثانيًا: الأطراف ونتائج المعاينة',fields:[
+      F('الطرف الأول','text',{required:true}),F('الطرف الثاني','text'),
+      F('الفحص والمعاينة','textarea',{width:'full',required:true,placeholder:'نتائج الفحص والمعاينة بالتفصيل...'}),
+      F('الإجراءات المتبعة','textarea',{width:'full'}),
+      F('الصور والملحقات','textarea',{width:'full',placeholder:'وصف أو أرقام الصور والملحقات'})]}]}],
+  activeReportTypeId:'rt_collision',
+  entries:[{id:'entry_1',reportTypeId:'rt_collision',values:{},otherValues:{}}],
+  activeEntryId:'entry_1'
+};/*__BAKED_STATE_END__*/
+}
+
+let state=load(),tab='fill',onConfirm=null,editingType=null;
+function load(){try{const p=JSON.parse(localStorage.getItem(KEY));if(p&&Array.isArray(p.reportTypes)&&p.reportTypes.length)return p}catch(e){}return defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+function rt(){let r=state.reportTypes.find(x=>x.id===state.activeReportTypeId);if(!r){r=state.reportTypes[0];state.activeReportTypeId=r.id}return r}
+function entry(){const r=rt();let e=state.entries.find(x=>x.id===state.activeEntryId&&x.reportTypeId===r.id)||state.entries.find(x=>x.reportTypeId===r.id);
+  if(!e){e={id:uid('entry'),reportTypeId:r.id,values:{},otherValues:{}};state.entries.push(e)}state.activeEntryId=e.id;return e}
+const qCount=r=>r.sections.reduce((a,s)=>a+s.fields.length,0);
+
+/* ---------- header & types ---------- */
+function branding(){
+  const c=state.config;
+  document.documentElement.style.setProperty('--accent',c.accent||'#0f766e');
+  $('h-title').textContent=c.title||'';$('h-sub').textContent=c.subtitle||'';
+  const l=$('logo');l.innerHTML='';
+  if(c.logoDataUrl)l.append(h('img',{src:c.logoDataUrl,alt:'شعار'}));else l.textContent='ش';
+}
+function renderTypes(){
+  const box=$('types');box.innerHTML='';
+  state.reportTypes.forEach(r=>box.append(h('button',{class:'pill'+(r.id===rt().id?' on':''),type:'button',onclick:()=>{
+    state.activeReportTypeId=r.id;const m=state.entries.find(e=>e.reportTypeId===r.id);if(m)state.activeEntryId=m.id;save();renderAll()}},r.name)));
+  box.append(h('button',{class:'pill add',type:'button',onclick:()=>openType(null)},'+ نوع بلاغ'));
+}
+
+/* ---------- fill ---------- */
+function renderEntries(){
+  const r=rt(),cur=entry(),box=$('entries');box.innerHTML='';
+  const list=state.entries.filter(e=>e.reportTypeId===r.id);
+  list.forEach((e,i)=>box.append(h('span',{class:'chip'+(e.id===cur.id?' on':''),onclick:()=>{state.activeEntryId=e.id;save();renderFill()}},
+    'بلاغ '+(i+1),
+    list.length>1?h('i',{title:'حذف',onclick:ev=>{ev.stopPropagation();state.entries=state.entries.filter(x=>x.id!==e.id);save();renderFill()}},'×'):null)));
+}
+function renderFill(){
+  renderEntries();
+  const r=rt(),e=entry(),box=$('form');box.innerHTML='';
+  if(!r.sections.length){box.append(h('div',{class:'card empty'},'لا توجد أقسام بعد. افتح تبويب «تخصيص» لإضافة أسئلة.'));return}
+  r.sections.forEach(s=>{
+    const g=h('div',{class:'grid'});
+    s.fields.forEach(f=>g.append(h('div',{class:'f'+(f.width==='full'||f.type==='textarea'?' full':'')},
+      h('label',{},f.label,f.required?h('span',{class:'req'},'*'):null),control(f,e))));
+    box.append(h('div',{class:'card'},h('h3',{},s.title),g));
+  });
+}
+function control(f,e){
+  const cur=e.values[f.id]!==undefined?e.values[f.id]:(f.defaultValue||'');
+  const set=v=>{e.values[f.id]=v;save()};
+  const opts=f.options||[];
+  const wrap=h('div',{style:'display:flex;flex-direction:column;gap:8px'});
+  const otherInput=()=>h('input',{class:'in',placeholder:'اكتب الإجابة...',value:e.otherValues[f.id]||'',oninput:ev=>{e.otherValues[f.id]=ev.target.value;save()}});
+
+  if(f.type==='textarea')return h('textarea',{class:'in',placeholder:f.placeholder,value:cur,oninput:ev=>set(ev.target.value)});
+
+  const choice=(f.type==='select'||f.type==='radio'||f.type==='checkbox')&&opts.length;
+  if(choice&&f.answerMode==='dropdown'&&f.type!=='checkbox'){
+    wrap.append(h('select',{class:'in',value:cur,onchange:ev=>{set(ev.target.value);renderFill()}},
+      h('option',{value:''},'— اختر —'),opts.map(o=>h('option',{value:o},o)),
+      f.allowOther?h('option',{value:'__other__'},'أخرى...'):null));
+    if(f.allowOther&&cur==='__other__')wrap.append(otherInput());
+    return wrap;
+  }
+  if(choice){
+    const multi=f.type==='checkbox',arr=Array.isArray(cur)?cur:(cur?[cur]:[]);
+    const all=f.allowOther?[...opts,'__other__']:opts;
+    wrap.append(h('div',{class:'opts'},all.map(o=>{
+      const on=multi?arr.includes(o):cur===o;
+      return h('button',{type:'button',class:'opt'+(on?' on':''),onclick:()=>{
+        set(multi?(on?arr.filter(x=>x!==o):[...arr,o]):(on?'':o));renderFill()}},o==='__other__'?'أخرى...':o)})));
+    if(f.allowOther&&(multi?arr.includes('__other__'):cur==='__other__'))wrap.append(otherInput());
+    return wrap;
+  }
+  const t={number:'number',date:'date',time:'time',datetime:'datetime-local'}[f.type]||'text';
+  wrap.append(h('input',{class:'in',type:t,placeholder:f.placeholder,value:Array.isArray(cur)?'':cur,oninput:ev=>set(ev.target.value)}));
+  if(opts.length)wrap.append(h('div',{class:'opts'},opts.map(o=>h('button',{type:'button',class:'opt'+(cur===o?' on':''),onclick:()=>{set(o);renderFill()}},o))));
+  return wrap;
+}
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+
+/* ---------- builder ---------- */
+const TYPES=[['text','نص قصير'],['textarea','نص طويل'],['select','قائمة خيارات'],['radio','اختيار واحد'],['checkbox','اختيار متعدد'],['number','رقم'],['date','تاريخ'],['time','وقت'],['datetime','تاريخ ووقت']];
+const MODES=[['input','كتابة عادية'],['chips','أزرار سريعة'],['dropdown','قائمة منسدلة']];
+const WIDTHS=[['half','نصف السطر'],['full','سطر كامل']];
+const sel=(list,val,on)=>h('select',{class:'in',value:val,onchange:ev=>on(ev.target.value)},list.map(([v,t])=>h('option',{value:v},t)));
+const swap=(arr,i,j)=>{[arr[i],arr[j]]=[arr[j],arr[i]];save();renderBuild()};
+
+function renderCfg(){
+  const c=state.config,box=$('cfg');box.innerHTML='';
+  const txt=(k,l,area)=>h('div',{class:area?'full':'',style:area?'grid-column:1/-1':''},h('span',{class:'mini'},l),
+    h(area?'textarea':'input',{class:'in',value:c[k]||'',oninput:ev=>{c[k]=ev.target.value;save();branding()}}));
+  box.append(txt('title','عنوان الصفحة'),txt('subtitle','الوصف الفرعي'),txt('dept','اسم القسم في الـ PDF'),txt('footer','تذييل الـ PDF'),txt('preamble','الديباجة (اتركها فارغة لإخفائها)',true),
+    h('div',{},h('span',{class:'mini'},'اتجاه الصفحة'),sel([['portrait','طولي'],['landscape','عرضي']],c.pdfOrient||'portrait',v=>{c.pdfOrient=v;save()})),
+    h('div',{},h('span',{class:'mini'},'حجم الخط'),sel([['sm','صغير'],['md','متوسط'],['lg','كبير']],c.fontSize||'md',v=>{c.fontSize=v;save()})),
+    h('div',{},h('span',{class:'mini'},'لون الهوية'),h('input',{class:'in',type:'color',value:c.accent||'#0f766e',style:'height:40px;padding:3px',oninput:ev=>{c.accent=ev.target.value;save();branding()}})),
+    h('div',{},h('span',{class:'mini'},'الشعار'),h('div',{style:'display:flex;gap:6px'},
+      h('input',{type:'file',accept:'image/*',style:'font-size:.78rem;flex:1;min-width:0',onchange:ev=>{const f=ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=x=>{c.logoDataUrl=x.target.result;save();branding();toast('تم تحديث الشعار')};rd.readAsDataURL(f)}}),
+      h('button',{class:'btn s d',type:'button',onclick:()=>{c.logoDataUrl='';save();branding()}},'حذف'))),
+    h('label',{style:'display:flex;gap:8px;align-items:center;cursor:pointer;grid-column:1/-1'},
+      h('input',{type:'checkbox',checked:!!c.showEmpty,onchange:ev=>{c.showEmpty=ev.target.checked;save()}}),'إظهار الحقول الفارغة في الـ PDF'));
+}
+function renderBuild(){
+  renderCfg();
+  const r=rt(),idx=state.reportTypes.indexOf(r);
+  $('bt-title').textContent=r.name+' — '+qCount(r)+' سؤال';
+  $('bt-up').style.display=idx>0?'':'none';$('bt-dn').style.display=idx<state.reportTypes.length-1?'':'none';
+  $('bt-del').style.display=state.reportTypes.length>1?'':'none';
+  const box=$('secs');box.innerHTML='';
+  r.sections.forEach((s,si)=>{
+    const top=h('div',{class:'sec-top'},
+      h('input',{class:'in',value:s.title,oninput:ev=>{s.title=ev.target.value;save()}}),
+      h('button',{class:'btn s p',type:'button',onclick:()=>{s.fields.push(F('سؤال جديد'));save();renderBuild()}},'+ سؤال'),
+      si>0?h('button',{class:'btn s',type:'button',onclick:()=>swap(r.sections,si,si-1)},'↑'):null,
+      si<r.sections.length-1?h('button',{class:'btn s',type:'button',onclick:()=>swap(r.sections,si,si+1)},'↓'):null,
+      h('button',{class:'btn s d',type:'button',onclick:()=>{r.sections.splice(si,1);save();renderBuild()}},'حذف القسم'));
+    const sec=h('div',{class:'sec'},top);
+    s.fields.forEach((f,fi)=>{
+      const needsOpts=['select','radio','checkbox'].includes(f.type)||(f.options||[]).length;
+      sec.append(h('div',{class:'q'},
+        h('div',{class:'q-row'},
+          h('input',{class:'in',value:f.label,placeholder:'نص السؤال',oninput:ev=>{f.label=ev.target.value;save();$('bt-title').textContent=r.name+' — '+qCount(r)+' سؤال'}}),
+          sel(TYPES,f.type,v=>{f.type=v;if(['select','radio','checkbox'].includes(v)&&f.answerMode==='input')f.answerMode='chips';save();renderBuild()}),
+          sel(MODES,f.answerMode||'input',v=>{f.answerMode=v;save()}),
+          sel(WIDTHS,f.width==='full'?'full':'half',v=>{f.width=v;save()})),
+        h('input',{class:'in',style:'padding:6px 9px;font-size:.86rem',placeholder:'الخيارات — افصل بينها بفاصلة (اختياري)',value:(f.options||[]).join('، '),
+          oninput:ev=>{f.options=ev.target.value.split(/[,\n،]+/).map(x=>x.trim()).filter(Boolean);save()}}),
+        h('div',{class:'q-foot'},
+          h('label',{},h('input',{type:'checkbox',checked:!!f.required,onchange:ev=>{f.required=ev.target.checked;save()}}),'مطلوب'),
+          h('label',{},h('input',{type:'checkbox',checked:!!f.allowOther,onchange:ev=>{f.allowOther=ev.target.checked;save()}}),'خيار «أخرى»'),
+          h('span',{style:'flex:1'}),
+          fi>0?h('button',{class:'btn s',type:'button',onclick:()=>swap(s.fields,fi,fi-1)},'↑'):null,
+          fi<s.fields.length-1?h('button',{class:'btn s',type:'button',onclick:()=>swap(s.fields,fi,fi+1)},'↓'):null,
+          h('button',{class:'btn s',type:'button',onclick:()=>{const c=JSON.parse(JSON.stringify(f));c.id=uid('fld');s.fields.splice(fi+1,0,c);save();renderBuild()}},'نسخ'),
+          h('button',{class:'btn s d',type:'button',onclick:()=>{s.fields.splice(fi,1);save();renderBuild()}},'حذف'))));
+    });
+    box.append(sec);
+  });
+}
+
+/* ---------- preview / print ---------- */
+function answer(f,e){
+  const m=v=>v==='__other__'?(e.otherValues[f.id]||'أخرى'):v;
+  let v=e.values[f.id];if(v===undefined)v=f.defaultValue||'';
+  if(Array.isArray(v))return v.map(m).filter(Boolean).join('، ');
+  v=m(v);
+  if(f.type==='datetime'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v)){
+    const d=new Date(v);return d.toLocaleString('ar-EG',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
+  return String(v||'');
+}
+function sheet(e){
+  const r=state.reportTypes.find(x=>x.id===e.reportTypeId);if(!r)return null;
+  const c=state.config;
+  const s=h('div',{class:'sheet sh '+(c.pdfOrient==='landscape'?'land ':'')+(c.fontSize||'md')},
+    h('div',{class:'sh-top'},
+      h('div',{class:'sh-org'},h('div',{},'وزارة الداخلية'),h('div',{},'مديرية أمن الإسكندرية'),h('div',{},c.dept||'قسم شرطة سيدي جابر')),
+      h('div',{class:'sh-mid'},h('span',{class:'sh-type'},r.name),c.logoDataUrl?h('img',{src:c.logoDataUrl,alt:''}):null)));
+  if((c.preamble||'').trim())s.append(h('div',{class:'sh-pre'},c.preamble.trim()));
+  r.sections.forEach(sec=>{
+    const fs=sec.fields.filter(f=>c.showEmpty||answer(f,e).trim());
+    if(!fs.length)return;
+    s.append(h('div',{class:'sh-sec'},sec.title),
+      h('table',{},fs.map(f=>h('tr',{},h('th',{},f.label),h('td',{},answer(f,e)||'........................................')))));
+  });
+  s.append(h('div',{class:'sh-ft'},h('span',{},c.footer||''),h('span',{},new Date().toLocaleDateString('ar-EG'))));
+  return s;
+}
+function renderPrev(){
+  const box=$('pv');box.innerHTML='';
+  const list=$('scope').value==='all'?state.entries:[entry()];
+  list.forEach(e=>{const s=sheet(e);if(s)box.append(s)});
+}
+function doPrint(){setTab('prev');setTimeout(()=>window.print(),150)}
+
+/* ---------- tabs / render ---------- */
+function setTab(t){
+  tab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  ['fill','prev','build'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==t));
+  $('types').classList.toggle('hidden',t==='prev');
+  ({fill:renderFill,prev:renderPrev,build:renderBuild})[t]();
+}
+function renderAll(){branding();renderTypes();setTab(tab)}
+
+/* ---------- modals ---------- */
+const open=id=>$(id).classList.add('open'),close=id=>$(id).classList.remove('open');
+function openType(r){
+  editingType=r?r.id:null;
+  $('mt-h').textContent=r?'تعديل اسم النوع':'إضافة نوع بلاغ';
+  $('mt-name').value=r?r.name:'';
+  $('mt-copy').style.display=r?'none':'';
+  $('mt-copy').innerHTML='<option value="blank">نموذج فارغ</option>';
+  state.reportTypes.forEach(x=>$('mt-copy').append(h('option',{value:x.id},'نسخ أسئلة: '+x.name)));
+  open('m-type');$('mt-name').focus();
+}
+function ask(t,m,cb){$('c-h').textContent=t;$('c-p').textContent=m;onConfirm=cb;open('m-conf')}
+function clone(secs){const c=JSON.parse(JSON.stringify(secs));c.forEach(s=>{s.id=uid('sec');s.fields.forEach(f=>f.id=uid('fld'))});return c}
+
+$('mt-x').onclick=()=>close('m-type');
+$('mt-ok').onclick=()=>{
+  const name=$('mt-name').value.trim();if(!name)return toast('اكتب اسم النوع');
+  if(editingType){state.reportTypes.find(x=>x.id===editingType).name=name}
+  else{
+    const from=state.reportTypes.find(x=>x.id===$('mt-copy').value);
+    const n={id:uid('rt'),name,sections:from?clone(from.sections):[{id:uid('sec'),title:'أولًا: بيانات '+name,fields:[F('التاريخ والوقت','datetime'),F('تفاصيل البلاغ','textarea',{width:'full',required:true})]}]};
+    state.reportTypes.push(n);state.activeReportTypeId=n.id;
+  }
+  save();close('m-type');renderAll();
+};
+$('c-x').onclick=()=>{close('m-conf');onConfirm=null};
+$('c-ok').onclick=()=>{close('m-conf');if(onConfirm)onConfirm();onConfirm=null};
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+($('b-print')||{}).onclick=doPrint;($('b-print2')||{}).onclick=()=>window.print();
+$('scope').onchange=renderPrev;
+$('b-new').onclick=()=>{const n={id:uid('entry'),reportTypeId:rt().id,values:{},otherValues:{}};state.entries.push(n);state.activeEntryId=n.id;save();renderFill();toast('بلاغ جديد')};
+$('b-clear').onclick=()=>ask('تفريغ الحقول','سيتم مسح كل إجابات هذا البلاغ.',()=>{const e=entry();e.values={};e.otherValues={};save();renderFill()});
+$('b-now').onclick=()=>{const e=entry();rt().sections.forEach(s=>s.fields.forEach(f=>{if(f.type==='datetime')e.values[f.id]=nowLocal()}));save();renderFill();toast('تمت تعبئة الوقت الحالي')};
+
+$('bt-rename').onclick=()=>openType(rt());
+$('bt-sec').onclick=()=>{rt().sections.push({id:uid('sec'),title:'قسم جديد',fields:[F('سؤال جديد')]});save();renderBuild()};
+$('bt-up').onclick=()=>{const i=state.reportTypes.indexOf(rt());swap(state.reportTypes,i,i-1);renderTypes()};
+$('bt-dn').onclick=()=>{const i=state.reportTypes.indexOf(rt());swap(state.reportTypes,i,i+1);renderTypes()};
+$('bt-dup').onclick=()=>{const r=rt(),c={id:uid('rt'),name:r.name+' (نسخة)',sections:clone(r.sections)};state.reportTypes.push(c);state.activeReportTypeId=c.id;save();renderAll();toast('تم النسخ')};
+$('bt-del').onclick=()=>{const r=rt();ask('حذف النوع','حذف «'+r.name+'» بكل أسئلته وبلاغاته؟',()=>{
+  state.reportTypes=state.reportTypes.filter(x=>x.id!==r.id);state.entries=state.entries.filter(e=>e.reportTypeId!==r.id);
+  state.activeReportTypeId=state.reportTypes[0].id;save();renderAll()})};
+$('b-reset').onclick=()=>ask('استعادة الافتراضي','سيتم إرجاع كل الأنواع والأسئلة والتنسيق للوضع الأصلي.',()=>{state=defaults();save();renderAll();toast('تمت الاستعادة')});
+
+$('b-json').onclick=()=>{$('j-ta').value=JSON.stringify(state,null,2);open('m-json')};
+$('j-x').onclick=()=>close('m-json');
+$('j-copy').onclick=()=>{const t=$('j-ta');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}toast('تم النسخ')};
+($('j-dl')||{}).onclick=()=>download(JSON.stringify(state,null,2),'sidi_gaber_reports_config.json','application/json');
+$('j-ok').onclick=()=>{try{const p=JSON.parse($('j-ta').value);if(!p||!Array.isArray(p.reportTypes)||!p.reportTypes.length)return toast('ملف غير صالح');
+  state=p;save();close('m-json');renderAll();toast('تم الاستيراد')}catch(e){toast('خطأ في قراءة JSON')}};
+function download(txt,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type+';charset=utf-8'}));a.download=name;a.click()}
+
+($('b-export')||{}).onclick=()=>{
+  const first=state.reportTypes[0].id;
+  const baked={config:state.config,reportTypes:state.reportTypes,activeReportTypeId:first,
+    entries:[{id:'entry_1',reportTypeId:first,values:{},otherValues:{}}],activeEntryId:'entry_1'};
+  let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const a='/*__BAKED_STATE_START__*/',b='/*__BAKED_STATE_END__*/';
+  const i=html.indexOf(a),j=html.indexOf(b);
+  if(i<0||j<0)return toast('تعذر تجهيز النسخة');
+  html=html.slice(0,i+a.length)+'return '+JSON.stringify(baked)+';'+html.slice(j);
+  download(html,'sidi_gaber_reports.html','text/html');toast('تم تنزيل النسخة المحدثة');
+};
+
+async function downloadPdf(){
+  if(typeof html2pdf==='undefined')return toast('تعذر تحميل مكتبة الـ PDF — تأكد من الاتصال بالإنترنت');
+  setTab('prev');
+  const el=$('pv');
+  if(!el.children.length)return toast('لا يوجد بلاغ للتصدير');
+  toast('جاري إنشاء الـ PDF...');
+  try{await document.fonts.ready}catch(e){}
+  const c=state.config,d=new Date().toISOString().slice(0,10);
+  const name=($('scope').value==='all'?'بلاغات':rt().name)+'_'+d+'.pdf';
+  html2pdf().set({
+    margin:8,filename:name,image:{type:'jpeg',quality:.98},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
+    jsPDF:{unit:'mm',format:'a4',orientation:c.pdfOrient==='landscape'?'landscape':'portrait'},
+    pagebreak:{mode:['css','legacy'],before:'.sheet + .sheet',avoid:'tr'}
+  }).from(el).save().then(()=>toast('تم تنزيل الـ PDF')).catch(()=>toast('حدث خطأ أثناء إنشاء الـ PDF'));
+}
+$('b-pdf').onclick=downloadPdf;$('b-pdf2').onclick=downloadPdf;
+renderAll();
+})();
+</script>
+</body>
+</html>
